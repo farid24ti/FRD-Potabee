@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.frd_potabee.databinding.ActivitySplashScreenBinding
+import com.example.frd_potabee.siksp.onboarding.OnboardingActivity
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -25,10 +26,14 @@ class SplashScreenActivity : AppCompatActivity() {
             val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
             val isLogin = sharedPref.getBoolean("isLogin", false)
 
-            val target = if (isLogin) {
-                BaseActivity::class.java    // sudah login  -> halaman utama
-            } else {
-                LoginActivity::class.java   // belum login  -> halaman Login
+            // Cek apakah onboarding sudah pernah dilihat
+            val appPref = getSharedPreferences("app_pref", MODE_PRIVATE)
+            val onboardingSelesai = appPref.getBoolean("onboardingSelesai", false)
+
+            val target = when {
+                isLogin -> BaseActivity::class.java                  // sudah login -> halaman utama
+                !onboardingSelesai -> OnboardingActivity::class.java // pertama kali -> onboarding
+                else -> LoginActivity::class.java                    // sudah pernah -> Login
             }
 
             startActivity(Intent(this@SplashScreenActivity, target))

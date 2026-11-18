@@ -6,9 +6,11 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.SimpleAdapter
 import androidx.fragment.app.Fragment
 import com.example.frd_potabee.R
 import com.example.frd_potabee.databinding.FragmentHomeBinding
+import com.example.frd_potabee.siksp.layanan.LayananKoperasiActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class HomeFragment : Fragment() {
@@ -33,19 +35,33 @@ class HomeFragment : Fragment() {
             .getSharedPreferences("user_pref", Context.MODE_PRIVATE)
         binding.txtNama.text = sharedPref.getString("nama", "Pengguna")
 
-        // Profil Developer -> pindah ke menu Profil di bottom bar
-        binding.btnProfil.setOnClickListener {
-            (requireActivity() as BaseActivity).pilihMenu(R.id.nav_profil)
-        }
+        // ===== GRID MENU (SimpleAdapter) =====
+        // 1. Data menu: setiap item berupa Map (key -> nilai)
+        val dataMenu = listOf(
+            mapOf("ikon" to R.drawable.ic_nav_profil, "judul" to "Profil Developer"),
+            mapOf("ikon" to R.drawable.ic_nav_info, "judul" to "Informasi Koperasi"),
+            mapOf("ikon" to R.drawable.ic_kartu, "judul" to "Kartu Anggota"),
+            mapOf("ikon" to R.drawable.ic_layanan, "judul" to "Layanan Koperasi")
+        )
 
-        // Informasi Koperasi -> pindah ke menu Informasi di bottom bar
-        binding.btnInfo.setOnClickListener {
-            (requireActivity() as BaseActivity).pilihMenu(R.id.nav_info)
-        }
+        // 2. SimpleAdapter: hubungkan key data (from) dengan id view item (to)
+        val adapter = SimpleAdapter(
+            requireContext(),
+            dataMenu,
+            R.layout.item_menu_grid,
+            arrayOf("ikon", "judul"),
+            intArrayOf(R.id.imgMenu, R.id.tvMenu)
+        )
+        binding.gridMenu.adapter = adapter
 
-        // Kartu Anggota (QR Code)
-        binding.btnKartu.setOnClickListener {
-            startActivity(Intent(requireContext(), KartuAnggotaActivity::class.java))
+        // 3. Aksi saat salah satu menu di grid diklik
+        binding.gridMenu.setOnItemClickListener { _, _, position, _ ->
+            when (position) {
+                0 -> (requireActivity() as BaseActivity).pilihMenu(R.id.nav_profil)
+                1 -> (requireActivity() as BaseActivity).pilihMenu(R.id.nav_info)
+                2 -> startActivity(Intent(requireContext(), KartuAnggotaActivity::class.java))
+                3 -> startActivity(Intent(requireContext(), LayananKoperasiActivity::class.java))
+            }
         }
 
         // Logout: hapus sesi login lalu kembali ke halaman Login

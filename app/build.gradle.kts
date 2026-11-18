@@ -47,6 +47,10 @@ dependencies {
     implementation("androidx.biometric:biometric:1.1.0")   // Login sidik jari
     implementation("com.google.zxing:core:3.5.4")          // QR code kartu anggota
 
+    // ===== PERTEMUAN 11 =====
+    implementation("androidx.recyclerview:recyclerview:1.3.2")   // RecyclerView
+    implementation("com.tbuonomo:dotsindicator:5.1.0")           // Titik indikator onboarding
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
