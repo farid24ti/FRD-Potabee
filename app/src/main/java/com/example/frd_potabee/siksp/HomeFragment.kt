@@ -12,6 +12,8 @@ import com.example.frd_potabee.R
 import com.example.frd_potabee.databinding.FragmentHomeBinding
 import com.example.frd_potabee.siksp.layanan.LayananKoperasiActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.example.frd_potabee.siksp.pinjaman.PinjamanActivity
+import com.example.frd_potabee.siksp.simpanan.SimpananActivity
 
 class HomeFragment : Fragment() {
 
@@ -41,7 +43,9 @@ class HomeFragment : Fragment() {
             mapOf("ikon" to R.drawable.ic_nav_profil, "judul" to "Profil Developer"),
             mapOf("ikon" to R.drawable.ic_nav_info, "judul" to "Informasi Koperasi"),
             mapOf("ikon" to R.drawable.ic_kartu, "judul" to "Kartu Anggota"),
-            mapOf("ikon" to R.drawable.ic_layanan, "judul" to "Layanan Koperasi")
+            mapOf("ikon" to R.drawable.ic_layanan, "judul" to "Layanan Koperasi"),
+            mapOf("ikon" to R.drawable.ic_simpanan, "judul" to "Simpanan Saya"),
+            mapOf("ikon" to R.drawable.ic_pinjaman, "judul" to "Pinjaman Saya")
         )
 
         // 2. SimpleAdapter: hubungkan key data (from) dengan id view item (to)
@@ -61,6 +65,8 @@ class HomeFragment : Fragment() {
                 1 -> (requireActivity() as BaseActivity).pilihMenu(R.id.nav_info)
                 2 -> startActivity(Intent(requireContext(), KartuAnggotaActivity::class.java))
                 3 -> startActivity(Intent(requireContext(), LayananKoperasiActivity::class.java))
+                4 -> startActivity(Intent(requireContext(), SimpananActivity::class.java))
+                5 -> startActivity(Intent(requireContext(), PinjamanActivity::class.java))
             }
         }
 

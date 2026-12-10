@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/siksp_background"
+    tools:context=".siksp.simpanan.SimpananActivity">
+
+    <!-- TOOLBAR -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@android:color/white"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:title="Simpanan Saya"
+        app:titleTextColor="@color/siksp_text_dark" />
+
+    <!-- DAFTAR DATA -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvSimpanan"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:padding="14dp" />
+
+        <TextView
+            android:id="@+id/tvKosong"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:text="Belum ada data simpanan.\nTekan Tambah Simpanan untuk membuat."
+            android:textColor="@color/siksp_text_secondary"
+            android:textSize="13sp"
+            android:visibility="gone"
+            android:fontFamily="@font/lexend" />
+
+        <ProgressBar
+            android:id="@+id/progress"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center"
+            android:indeterminateTint="@color/siksp_primary"
+            android:visibility="gone" />
+
+    </FrameLayout>
+
+    <!-- TOMBOL TAMBAH -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnTambah"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_margin="16dp"
+        android:text="Tambah Simpanan"
+        android:textAllCaps="false"
+        android:textColor="@color/siksp_white"
+        android:textSize="14sp"
+        android:fontFamily="@font/lexend"
+        app:backgroundTint="@color/siksp_primary"
+        app:cornerRadius="14dp" />
+
+</LinearLayout>

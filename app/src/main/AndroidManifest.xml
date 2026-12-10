@@ -91,6 +91,15 @@
             android:name=".siksp.onboarding.OnboardingActivity"
             android:exported="false"
             android:theme="@style/Theme.SIKSP" />
+        <activity
+            android:name=".siksp.simpanan.SimpananActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SIKSP" />
+
+        <activity
+            android:name=".siksp.pinjaman.PinjamanActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SIKSP" />
     </application>
 
 </manifest>
