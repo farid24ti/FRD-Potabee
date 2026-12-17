@@ -35,12 +35,20 @@ class HomeFragment : Fragment() {
         // Tampilkan nama pengguna dari SharedPreferences
         val sharedPref = requireContext()
             .getSharedPreferences("user_pref", Context.MODE_PRIVATE)
-        binding.txtNama.text = sharedPref.getString("nama", "Pengguna")
+        val username = sharedPref.getString("username", "") ?: ""
+        val nama = sharedPref.getString("nama", "Pengguna") ?: "Pengguna"
+        binding.txtNama.text = nama
+
+        // Foto profil di header (atau huruf inisial bila belum ada foto)
+        FotoProfil.tampilkan(
+            requireContext(), username, nama,
+            binding.imgFotoHome, binding.tvInisialHome
+        )
 
         // ===== GRID MENU (SimpleAdapter) =====
         // 1. Data menu: setiap item berupa Map (key -> nilai)
         val dataMenu = listOf(
-            mapOf("ikon" to R.drawable.ic_nav_profil, "judul" to "Profil Developer"),
+            mapOf("ikon" to R.drawable.ic_nav_profil, "judul" to "Profil Saya"),
             mapOf("ikon" to R.drawable.ic_nav_info, "judul" to "Informasi Koperasi"),
             mapOf("ikon" to R.drawable.ic_kartu, "judul" to "Kartu Anggota"),
             mapOf("ikon" to R.drawable.ic_layanan, "judul" to "Layanan Koperasi"),
